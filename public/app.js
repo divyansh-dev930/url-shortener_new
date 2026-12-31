@@ -6,6 +6,7 @@ const remote = await online(),
 const base = location.href.split("#")[0];
 const valid = (s) =>
   /^[a-z0-9-]{3,32}$/.test(s) && !Object.hasOwn(Object.prototype, s);
+const visitId = crypto.randomUUID();
 async function access(name, op) {
   if (name === "profile")
     return resolve(
@@ -13,7 +14,7 @@ async function access(name, op) {
       0,
     );
   if (links[name]?.cloud || (!Object.hasOwn(links, name) && remote))
-    return post(name, { op });
+    return post(name, { op, requestId: visitId });
   if (!Object.hasOwn(links, name)) throw Error("Unknown link");
   const r = resolve(links[name], Date.now(), op === "visit");
   save("links", links);
@@ -98,7 +99,22 @@ else {
           },
           Stats: async () => {
             const r = await access(name, "preview");
-            show(name + " • A / B visits: " + r.counts.join(" / "));
+            let text = name + " • A / B visits: " + r.counts.join(" / ");
+            if (
+              links[name]?.cloud &&
+              (await (await fetch("./api")).json()).features === "analytics"
+            ) {
+              const rows = await post(name, { op: "stats" });
+              text +=
+                "\n" +
+                rows
+                  .map(
+                    (row) =>
+                      row.day + " UTC · " + row.variant + " · " + row.hits,
+                  )
+                  .join("\n");
+            }
+            show(text);
           },
         },
       );

@@ -1,18 +1,50 @@
 # URL Shortener
 
-A short-link service with an explicit destination preview, paired destinations and scheduled expiry.
+Publish preview-first aliases, alternate between two destinations and inspect daily traffic by variant.
 
-[Source on GitHub](https://github.com/divyansh-dev930/url-shortener_new)
+![Application walkthrough](docs/system.png)
 
-![URL Shortener interface](docs/preview.png)
+## Reproduce the counting test
+
+For the local API, set a temporary owner key in PowerShell before starting the server. Use a local demo key only. Never reuse a GitHub password or a deployed credential.
+
+```powershell
+$env:OWNER_KEY = [guid]::NewGuid().ToString("N")
+$env:OWNER_KEY
+npm.cmd start
+```
+
+Enter the displayed key in your own local page to publish an alias. Set a second HTTPS destination, open Preview and click Continue. Visit again in a fresh tab. Select Stats to inspect UTC counts. Compose forwards the same environment variable.
+
+One transaction updates the route counter, daily aggregate and optional retry receipt. A repeated visit ID for the same alias within 24 hours returns the original assignment. Pausing or expiring the route still blocks replays. Receipts are cleaned during visits that include an ID. This counts Continue requests, not unique people. The API has no public abuse protection. Use a trusted local environment.
+
+The integration suite issues 12 concurrent duplicate visits and checks the totals. The benchmark measures independent visit writes without retry IDs.
+
+## Run the integrated service
+
+Use Node.js 24.12 or newer. There are no application packages to install. Run the commands from the repository root.
+
+```powershell
+npm.cmd test
+npm.cmd run bench
+npm.cmd start
+```
+
+Open http://127.0.0.1:8080/ locally. Inspect /health and /metrics for status and Prometheus-format process counters. Alternatively, run `docker compose up --build` with Docker running. Use one project at a time on port 8080. Docker stores SQLite state on a named volume, separate from the Node application's local.sqlite file.
+
+The TypeScript API uses Node's built-in SQLite with write-ahead logging. All requests in one process share a synchronous connection. Run only on a trusted development machine. Key limitations include a single coordinator and no tenant isolation, public rate controls or global storage cap. The benchmark uses a temporary database, 10 warm-ups and 320 checked requests across eight clients. It reports throughput and p50/p95/p99 latency. Reproduce locally before citing any numbers.
+
+## Browser and Cloudflare edition
+
+The existing Worker deployment is separate. It does not host the Node process, SQLite file or Docker containers. The following sections describe that edition.
 
 ## Try it
 
 Open the sample GitHub route. Pause and resume a draft without deleting its counts. Published routes require the owner key to pause or resume. Create a draft with a second HTTPS destination. Open Preview and continue twice, then check Stats. To test a shared route, publish with the owner key and open the copied URL in a private window.
 
-## Run locally
+## Run the web edition locally
 
-Use Node.js 24 LTS and a current browser. From the directory containing package.json, run the following commands in Windows PowerShell. The first Wrangler run downloads its CLI from npm.
+Use Node.js 24.12 or newer and a current browser. From the directory containing package.json, run the following commands in Windows PowerShell. The first Wrangler run downloads its CLI from npm.
 
 ```powershell
 npm.cmd test
