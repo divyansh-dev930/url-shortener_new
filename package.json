@@ -7,7 +7,7 @@
     "dev": "npx wrangler@4 dev",
     "deploy": "npx wrangler@4 deploy"
   },
-  "repository": "https://github.com/divyansh-dev930/url-shortener",
+  "repository": "https://github.com/divyansh-dev930/url-shortener_new",
   "description": "URL Shortener \u00b7 Routing \u00b7 Traffic analysis",
   "engines": {
     "node": ">=22"

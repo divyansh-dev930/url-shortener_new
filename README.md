@@ -2,7 +2,7 @@
 
 A short-link service with an explicit destination preview, paired destinations and scheduled expiry.
 
-[Source on GitHub](https://github.com/divyansh-dev930/url-shortener)
+[Source on GitHub](https://github.com/divyansh-dev930/url-shortener_new)
 
 ![URL Shortener interface](docs/preview.png)
 

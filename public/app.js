@@ -9,7 +9,7 @@ const valid = (s) =>
 async function access(name, op) {
   if (name === "profile")
     return resolve(
-      create({ a: "https://github.com/divyansh-dev930/url-shortener" }, 0),
+      create({ a: "https://github.com/divyansh-dev930/url-shortener_new" }, 0),
       0,
     );
   if (links[name]?.cloud || (!Object.hasOwn(links, name) && remote))
@@ -41,7 +41,7 @@ if (slug) preview();
 else {
   $("app").innerHTML =
     `<div class="grid"><article><h2>New route</h2><form id="form">
-<label>Destination A<input required id="a" type="url" value="https://github.com/divyansh-dev930/url-shortener"></label>
+<label>Destination A<input required id="a" type="url" value="https://github.com/divyansh-dev930/url-shortener_new"></label>
 <label>Alternate B · optional, round robin<input id="b" type="url" placeholder="https://…"></label>
 <label>Alias · lowercase letters, digits and hyphens<input required id="alias" value="portfolio" pattern="[a-z0-9\\-]{3,32}"></label>
 <label>Expires locally at · optional<input id="until" type="datetime-local"></label>
