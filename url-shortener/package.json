@@ -1,0 +1,15 @@
+{
+  "name": "url-shortener",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.js",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
+  },
+  "repository": "https://github.com/divyansh-dev930/url-shortener",
+  "description": "URL Shortener \u00b7 Routing \u00b7 Traffic analysis",
+  "engines": {
+    "node": ">=22"
+  }
+}
